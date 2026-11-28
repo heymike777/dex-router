@@ -142,6 +142,8 @@ pub enum Dex {
     PumpMultiHop2,
     PumpMultiHop3,
     PumpMultiHop4,
+    PumpCurveBuyV3,
+    PumpCurveSellV3,
 }
 
 #[derive(Debug)]
@@ -640,6 +642,11 @@ fn distribute_swap<'a>(
                 hop_accounts, hop, proxy_from, owner_seeds, payer, length);
         }
         // Enabled for now: Pumpfun AMM.
+        Dex::PumpCurveBuyV3 | Dex::PumpCurveSellV3 => {
+            return crate::adapters::pump_curve_v3::trade(remaining_accounts, amount_in,
+                offset, hop_accounts, hop, proxy_from, owner_seeds, payer,
+                matches!(dex, Dex::PumpCurveBuyV3));
+        }
         Dex::PumpfunammBuyV2 | Dex::PumpfunammSellV2 => {
             return pumpfunamm_v2::trade(remaining_accounts, amount_in, offset,
                 hop_accounts, hop, proxy_from, owner_seeds, payer,

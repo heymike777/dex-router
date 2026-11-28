@@ -36,6 +36,7 @@ pub mod meteora;
 // pub mod pumpfun;
 pub mod pumpfunamm;
 pub mod pumpfunamm_v2;
+pub mod pump_curve_v3;
 // pub mod qualia;
 // pub mod quantum;
 pub mod raydium;

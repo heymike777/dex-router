@@ -253,4 +253,8 @@ pub enum ErrorCode {
 
     #[msg("Profit guard: signer has no profit after fees")]
     ProfitGuardNoProfit,
+    #[msg("Pump curve native SOL bridge is not qualified")]
+    PumpCurveNativeBridgeUnqualified,
+    #[msg("Pump curve mode or layout is not qualified")]
+    PumpCurveModeUnqualified,
 }
