@@ -48,7 +48,9 @@ fn clean_token<'a>(
             state
                 .get_extension_types()?
                 .iter()
-                .all(|ext| *ext == ExtensionType::ImmutableOwner),
+                .all(|ext| *ext == ExtensionType::ImmutableOwner
+                    || (cfg!(feature = "pump-curve-fee-replay")
+                        && *ext == ExtensionType::TransferFeeAmount)),
             ErrorCode::PumpCurveModeUnqualified
         );
     }
@@ -168,7 +170,10 @@ fn validate_curve(a: &[AccountInfo]) -> Result<Pubkey> {
             mint.get_extension_types()?.iter().all(|ext| matches!(
                 ext,
                 ExtensionType::MetadataPointer | ExtensionType::TokenMetadata
-            )),
+            ) || (cfg!(
+                feature = "pump-curve-fee-replay"
+            ) && *ext
+                == ExtensionType::TransferFeeConfig)),
             ErrorCode::PumpCurveModeUnqualified
         );
     }
@@ -380,6 +385,20 @@ pub fn buy<'a>(
         source_before,
         dest_before,
     )?;
+    #[cfg(feature = "pump-curve-fee-replay")]
+    {
+        let forwarding_fee = utils::get_transfer_fee(&a[1], bought)?;
+        require!(
+            forwarded.checked_add(forwarding_fee) == Some(bought),
+            ErrorCode::PumpCurveModeUnqualified
+        );
+        payer_base.reload()?;
+        require!(
+            payer_base.amount == base_before,
+            ErrorCode::InvalidTokenAccount
+        );
+    }
+    #[cfg(not(feature = "pump-curve-fee-replay"))]
     require!(forwarded == bought, ErrorCode::PumpCurveModeUnqualified);
     Ok(forwarded)
 }

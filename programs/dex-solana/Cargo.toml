@@ -18,6 +18,8 @@ anchor-debug = ["anchor-lang/anchor-debug"]
 idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
 check-deadline = []
 custom-heap = []
+# Offline candidate for guarded native Pump transfer-fee qualification.
+pump-curve-fee-replay = []
 custom-panic = []
 staging = ["log-heap-usage"]
 log-metrics = []
