@@ -1,5 +1,4 @@
-//! Native Pump buy at hop zero. The signed payer owns the WSOL source and
-//! receives Pump output before forwarding only newly purchased tokens.
+//! WSOL settlement for native Pump buys at entry and native sells at exit.
 use super::common::{before_check, post_swap_check};
 use crate::{authority_pda, error::ErrorCode, pumpfun_program, utils, wsol_program, HopAccounts};
 use anchor_lang::{
@@ -112,37 +111,8 @@ fn unwrap_budget<'a>(
     Ok(())
 }
 
-// The first 17 roles match Pump buy_v3. Slot 17 is the route-bound temporary
-// WSOL account; 18 is the router-authority ATA consumed by the next hop.
-#[allow(clippy::too_many_arguments)]
 #[inline(never)]
-pub fn buy<'a>(
-    remaining: &'a [AccountInfo<'a>],
-    amount: u64,
-    offset: &mut usize,
-    hops: &mut HopAccounts,
-    hop: usize,
-    proxy: bool,
-    seeds: Option<&[&[&[u8]]]>,
-    payer: Option<&AccountInfo<'a>>,
-) -> Result<u64> {
-    let end = offset
-        .checked_add(LENGTH)
-        .ok_or(ErrorCode::InvalidAccountsLength)?;
-    let a = remaining
-        .get(*offset..end)
-        .ok_or(ErrorCode::InvalidAccountsLength)?;
-    let user = &a[8];
-    require!(
-        hop == 0
-            && !proxy
-            && seeds.is_none()
-            && user.is_signer
-            && payer.map(|p| p.key) == Some(user.key)
-            && *user.owner == anchor_lang::system_program::ID
-            && user.data_is_empty(),
-        ErrorCode::InvalidSigner
-    );
+fn validate_curve(a: &[AccountInfo]) -> Result<Pubkey> {
     require_keys_eq!(
         a[16].key(),
         pumpfun_program::ID,
@@ -210,7 +180,7 @@ pub fn buy<'a>(
     require_keys_eq!(
         a[11].key(),
         Pubkey::find_program_address(
-            &[b"user_volume_accumulator", user.key.as_ref()],
+            &[b"user_volume_accumulator", a[8].key.as_ref()],
             &pumpfun_program::ID
         )
         .0,
@@ -222,6 +192,76 @@ pub fn buy<'a>(
             .any(|(i, k)| i != 13 && k.key == a[13].key),
         ErrorCode::InvalidHopAccounts
     );
+    Ok(curve)
+}
+
+#[inline(never)]
+fn invoke_curve(a: &[AccountInfo], amount: u64, buy: bool, signer: &[&[&[u8]]]) -> Result<()> {
+    let accounts = a[..17]
+        .iter()
+        .enumerate()
+        .map(|(i, k)| AccountMeta {
+            pubkey: k.key(),
+            is_signer: i == 8,
+            is_writable: matches!(i, 5 | 6 | 7 | 8 | 9 | 10 | 11 | 13),
+        })
+        .collect();
+    let mut data = if buy {
+        super::pump_curve_v3::BUY
+    } else {
+        super::pump_curve_v3::SELL
+    }
+    .to_vec();
+    data.extend(amount.to_le_bytes());
+    data.extend(1u64.to_le_bytes());
+    if buy {
+        data.push(0);
+    }
+    invoke_signed(
+        &Instruction {
+            program_id: pumpfun_program::ID,
+            accounts,
+            data,
+        },
+        &a[..17],
+        signer,
+    )?;
+    Ok(())
+}
+
+// The first 17 roles match Pump buy_v3. Slot 17 is the route-bound temporary
+// WSOL account; 18 is the router-authority ATA consumed by the next hop.
+#[allow(clippy::too_many_arguments)]
+#[inline(never)]
+pub fn buy<'a>(
+    remaining: &'a [AccountInfo<'a>],
+    amount: u64,
+    offset: &mut usize,
+    hops: &mut HopAccounts,
+    hop: usize,
+    proxy: bool,
+    seeds: Option<&[&[&[u8]]]>,
+    payer: Option<&AccountInfo<'a>>,
+) -> Result<u64> {
+    let end = offset
+        .checked_add(LENGTH)
+        .ok_or(ErrorCode::InvalidAccountsLength)?;
+    let a = remaining
+        .get(*offset..end)
+        .ok_or(ErrorCode::InvalidAccountsLength)?;
+    let user = &a[8];
+    require!(
+        hop == 0
+            && !proxy
+            && seeds.is_none()
+            && user.is_signer
+            && payer.map(|p| p.key) == Some(user.key)
+            && *user.owner == anchor_lang::system_program::ID
+            && user.data_is_empty(),
+        ErrorCode::InvalidSigner
+    );
+    let curve = validate_curve(a)?;
+    let base = a[1].key();
     let mut source = clean_token(&a[10], user.key(), wsol_program::ID)?;
     let mut payer_base = clean_token(&a[9], user.key(), base)?;
     let mut destination = clean_token(&a[18], authority_pda::ID, base)?;
@@ -254,27 +294,7 @@ pub fn buy<'a>(
         native_before.checked_add(amount) == Some(user.lamports()),
         ErrorCode::InvalidDiffLamports
     );
-    let accounts = a[..17]
-        .iter()
-        .enumerate()
-        .map(|(i, k)| AccountMeta {
-            pubkey: k.key(),
-            is_signer: i == 8,
-            is_writable: matches!(i, 5 | 6 | 7 | 8 | 9 | 10 | 11 | 13),
-        })
-        .collect();
-    let mut data = super::pump_curve_v3::BUY.to_vec();
-    data.extend(amount.to_le_bytes());
-    data.extend(1u64.to_le_bytes());
-    data.push(0);
-    invoke(
-        &Instruction {
-            program_id: pumpfun_program::ID,
-            accounts,
-            data,
-        },
-        &a[..17],
-    )?;
+    invoke_curve(a, amount, true, &[])?;
     check_volume(&a[11], user.key(), volume_min)?;
     require!(
         volume_before.checked_add(cost) == Some(a[11].lamports()),
@@ -324,17 +344,153 @@ pub fn buy<'a>(
     )
 }
 
+/// Native sell after a preceding hop. Only the SOL produced by Pump can be
+/// wrapped into this payer's output. The shared authority keeps its capital.
+#[allow(clippy::too_many_arguments)]
+#[inline(never)]
+pub fn sell<'a>(
+    remaining: &'a [AccountInfo<'a>],
+    amount: u64,
+    offset: &mut usize,
+    hops: &mut HopAccounts,
+    hop: usize,
+    proxy: bool,
+    seeds: Option<&[&[&[u8]]]>,
+    payer: Option<&AccountInfo<'a>>,
+) -> Result<u64> {
+    const ROLES: usize = 18;
+    let end = offset
+        .checked_add(ROLES)
+        .ok_or(ErrorCode::InvalidAccountsLength)?;
+    let a = remaining
+        .get(*offset..end)
+        .ok_or(ErrorCode::InvalidAccountsLength)?;
+    let payer = payer.ok_or(ErrorCode::InvalidSigner)?;
+    let authority = &a[8];
+    require!(
+        hop > 0
+            && !proxy
+            && seeds.is_none()
+            && payer.is_signer
+            && payer.key != authority.key
+            && authority.data_is_empty()
+            && *authority.owner == anchor_lang::system_program::ID,
+        ErrorCode::InvalidSigner
+    );
+    validate_curve(a)?;
+    require_keys_eq!(
+        authority.key(),
+        authority_pda::ID,
+        ErrorCode::InvalidSwapAuthority
+    );
+    require_keys_eq!(
+        a[10].key(),
+        ata(authority.key(), wsol_program::ID),
+        ErrorCode::InvalidTokenAccount
+    );
+    let mut source = clean_token(&a[9], authority.key(), a[1].key())?;
+    require_keys_eq!(
+        source.key(),
+        hops.last_to_account,
+        ErrorCode::InvalidHopFromAccount
+    );
+    let out = &a[17];
+    require_keys_eq!(
+        out.key(),
+        Pubkey::find_program_address(
+            &[
+                crate::instructions::arbitrage::ARBITRAGE_OUTPUT_SEED,
+                payer.key.as_ref()
+            ],
+            &crate::ID
+        )
+        .0,
+        ErrorCode::InvalidDestinationTokenAccount
+    );
+    require_keys_eq!(*out.owner, token::ID, ErrorCode::InvalidTokenProgram);
+    let mut destination = InterfaceAccount::<TokenAccount>::try_from(out)?;
+    require!(
+        destination.owner == payer.key()
+            && destination.mint == wsol_program::ID
+            && destination.close_authority.is_none()
+            && destination.delegate.is_none(),
+        ErrorCode::InvalidTokenAccount
+    );
+    let COption::Some(reserve) = destination.is_native else {
+        return err!(ErrorCode::InvalidTokenAccount);
+    };
+    require!(
+        destination.amount.checked_add(reserve) == Some(out.lamports()),
+        ErrorCode::InvalidTokenAccount
+    );
+    before_check(authority, &source, out.key(), hops, hop, proxy, seeds)?;
+    let rent = Rent::get()?.minimum_balance(VOLUME_SIZE);
+    let volume = &a[11];
+    let cold = volume.lamports() == 0
+        && volume.data_is_empty()
+        && *volume.owner == anchor_lang::system_program::ID;
+    let initial_native = authority.lamports();
+    let initial_volume = volume.lamports();
+    let initial_wsol = a[10].lamports();
+    let initial_source = source.amount;
+    let initial_destination = destination.amount;
+    if cold {
+        utils::transfer_sol(payer.clone(), authority.clone(), rent, None)?;
+    } else {
+        check_volume(volume, authority.key(), rent)?;
+    }
+    invoke_curve(a, amount, false, crate::SA_AUTHORITY_SEED)?;
+    check_volume(volume, authority.key(), rent)?;
+    require!(
+        volume.lamports() == if cold { rent } else { initial_volume }
+            && a[10].lamports() == initial_wsol,
+        ErrorCode::InvalidDiffLamports
+    );
+    let proceeds = authority
+        .lamports()
+        .checked_sub(initial_native)
+        .ok_or(ErrorCode::InvalidDiffLamports)?;
+    utils::transfer_sol(
+        authority.clone(),
+        out.clone(),
+        proceeds,
+        Some(crate::SA_AUTHORITY_SEED),
+    )?;
+    utils::sync_wsol_account(out.clone(), a[4].clone(), None)?;
+    require!(
+        authority.lamports() == initial_native,
+        ErrorCode::InvalidDiffLamports
+    );
+    let received = post_swap_check(
+        &mut source,
+        &mut destination,
+        hops,
+        ROLES,
+        offset,
+        amount,
+        initial_source,
+        initial_destination,
+    )?;
+    require!(
+        initial_source.checked_sub(source.amount) == Some(amount),
+        ErrorCode::InvalidActualAmountIn
+    );
+    require!(received == proceeds, ErrorCode::InvalidDiffLamports);
+    Ok(received)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::Dex;
 
     #[test]
-    fn native_buy_appends_to_the_compact_abi() {
+    fn native_curve_tags_append_to_the_compact_abi() {
         for (dex, tag) in [
             (Dex::PumpCurveBuyV3, 109),
             (Dex::PumpCurveSellV3, 110),
             (Dex::PumpCurveNativeBuyV3, 111),
+            (Dex::PumpCurveNativeSellV3, 112),
         ] {
             assert_eq!(dex.try_to_vec().unwrap(), vec![tag]);
         }
