@@ -199,7 +199,7 @@ fn execute_instruction(
     Ok(())
 }
 
-fn post_swap_check<'info>(
+pub(super) fn post_swap_check<'info>(
     swap_source_token: &mut InterfaceAccount<'info, TokenAccount>,
     swap_destination_token: &mut InterfaceAccount<'info, TokenAccount>,
     hop_accounts: &mut HopAccounts,

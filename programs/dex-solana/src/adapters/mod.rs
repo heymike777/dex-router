@@ -63,3 +63,5 @@ pub mod raydium;
 // pub mod zerofi;
 
 pub mod pump_multi;
+
+pub mod pump_curve_native;
