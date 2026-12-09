@@ -12,6 +12,10 @@ use anchor_lang::{
 };
 use anchor_spl::{
     token::{self, spl_token},
+    token_2022::spl_token_2022::{
+        extension::{BaseStateWithExtensions, ExtensionType, StateWithExtensions},
+        state::{Account as SplAccount, Mint},
+    },
     token_interface::TokenAccount,
 };
 
@@ -19,17 +23,35 @@ const LENGTH: usize = 19;
 const GLOBAL: Pubkey = pubkey!("4wTV1YmiEkRvAtNtsSGPtUrqRYQMe5SKy2uB4Jjaxnjf");
 const FEE: Pubkey = pubkey!("pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ");
 const VOLUME_SIZE: usize = 137;
-fn ata(owner: Pubkey, mint: Pubkey) -> Pubkey {
-    anchor_spl::associated_token::get_associated_token_address(&owner, &mint)
+fn ata(owner: Pubkey, mint: Pubkey, program: Pubkey) -> Pubkey {
+    anchor_spl::associated_token::get_associated_token_address_with_program_id(
+        &owner, &mint, &program,
+    )
 }
 
 fn clean_token<'a>(
     a: &'a AccountInfo<'a>,
     owner: Pubkey,
     mint: Pubkey,
+    program: Pubkey,
 ) -> Result<InterfaceAccount<'a, TokenAccount>> {
-    require_keys_eq!(*a.owner, token::ID, ErrorCode::InvalidTokenProgram);
-    require_keys_eq!(a.key(), ata(owner, mint), ErrorCode::InvalidTokenAccount);
+    require_keys_eq!(*a.owner, program, ErrorCode::InvalidTokenProgram);
+    require_keys_eq!(
+        a.key(),
+        ata(owner, mint, program),
+        ErrorCode::InvalidTokenAccount
+    );
+    if program == anchor_spl::token_2022::ID {
+        let data = a.try_borrow_data()?;
+        let state = StateWithExtensions::<SplAccount>::unpack(&data)?;
+        require!(
+            state
+                .get_extension_types()?
+                .iter()
+                .all(|ext| *ext == ExtensionType::ImmutableOwner),
+            ErrorCode::PumpCurveModeUnqualified
+        );
+    }
     let account = InterfaceAccount::<TokenAccount>::try_from(a)?;
     require!(
         account.owner == owner
@@ -132,12 +154,24 @@ fn validate_curve(a: &[AccountInfo]) -> Result<Pubkey> {
     );
     require_keys_eq!(a[2].key(), wsol_program::ID, ErrorCode::InvalidTokenMint);
     require!(
-        a[3].key() == token::ID
+        [token::ID, anchor_spl::token_2022::ID].contains(a[3].key)
+            && a[3].executable
             && a[4].key() == token::ID
-            && *a[1].owner == token::ID
+            && *a[1].owner == a[3].key()
             && a[1].key() != a[2].key(),
         ErrorCode::InvalidTokenProgram
     );
+    if a[3].key() == anchor_spl::token_2022::ID {
+        let data = a[1].try_borrow_data()?;
+        let mint = StateWithExtensions::<Mint>::unpack(&data)?;
+        require!(
+            mint.get_extension_types()?.iter().all(|ext| matches!(
+                ext,
+                ExtensionType::MetadataPointer | ExtensionType::TokenMetadata
+            )),
+            ErrorCode::PumpCurveModeUnqualified
+        );
+    }
     let base = a[1].key();
     let curve =
         Pubkey::find_program_address(&[b"bonding-curve", base.as_ref()], &pumpfun_program::ID).0;
@@ -161,10 +195,14 @@ fn validate_curve(a: &[AccountInfo]) -> Result<Pubkey> {
             ErrorCode::PumpCurveModeUnqualified
         );
     }
-    require_keys_eq!(a[6].key(), ata(curve, base), ErrorCode::InvalidHopAccounts);
+    require_keys_eq!(
+        a[6].key(),
+        ata(curve, base, a[3].key()),
+        ErrorCode::InvalidHopAccounts
+    );
     require_keys_eq!(
         a[7].key(),
-        ata(curve, wsol_program::ID),
+        ata(curve, wsol_program::ID, token::ID),
         ErrorCode::InvalidHopAccounts
     );
     require_keys_eq!(
@@ -262,9 +300,9 @@ pub fn buy<'a>(
     );
     let curve = validate_curve(a)?;
     let base = a[1].key();
-    let mut source = clean_token(&a[10], user.key(), wsol_program::ID)?;
-    let mut payer_base = clean_token(&a[9], user.key(), base)?;
-    let mut destination = clean_token(&a[18], authority_pda::ID, base)?;
+    let mut source = clean_token(&a[10], user.key(), wsol_program::ID, token::ID)?;
+    let mut payer_base = clean_token(&a[9], user.key(), base, a[3].key())?;
+    let mut destination = clean_token(&a[18], authority_pda::ID, base, a[3].key())?;
     let COption::Some(reserve) = source.is_native else {
         return err!(ErrorCode::InvalidTokenAccount);
     };
@@ -332,7 +370,7 @@ pub fn buy<'a>(
         user.lamports() == baseline && a[17].lamports() == 0,
         ErrorCode::InvalidDiffLamports
     );
-    post_swap_check(
+    let forwarded = post_swap_check(
         &mut source,
         &mut destination,
         hops,
@@ -341,7 +379,9 @@ pub fn buy<'a>(
         amount,
         source_before,
         dest_before,
-    )
+    )?;
+    require!(forwarded == bought, ErrorCode::PumpCurveModeUnqualified);
+    Ok(forwarded)
 }
 
 /// Native sell after a preceding hop. Only the SOL produced by Pump can be
@@ -385,10 +425,10 @@ pub fn sell<'a>(
     );
     require_keys_eq!(
         a[10].key(),
-        ata(authority.key(), wsol_program::ID),
+        ata(authority.key(), wsol_program::ID, token::ID),
         ErrorCode::InvalidTokenAccount
     );
-    let mut source = clean_token(&a[9], authority.key(), a[1].key())?;
+    let mut source = clean_token(&a[9], authority.key(), a[1].key(), a[3].key())?;
     require_keys_eq!(
         source.key(),
         hops.last_to_account,
