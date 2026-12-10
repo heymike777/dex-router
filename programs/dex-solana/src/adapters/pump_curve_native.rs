@@ -189,7 +189,12 @@ fn validate_curve(a: &[AccountInfo]) -> Result<Pubkey> {
     {
         let d = a[5].try_borrow_data()?;
         require!(
-            d.len() == 206
+            (d.len() == 206
+                || (cfg!(feature = "pump-curve-padded-replay")
+                    && d.len() == 256
+                    && a[3].key() == token::ID
+                    && d[81..125].iter().all(|&b| b == 0)
+                    && d[141..].iter().all(|&b| b == 0)))
                 && d[..8]
                     == anchor_lang::solana_program::hash::hash(b"account:BondingCurve").to_bytes()
                         [..8]

@@ -20,6 +20,7 @@ check-deadline = []
 custom-heap = []
 # Offline candidate for guarded native Pump transfer-fee qualification.
 pump-curve-fee-replay = []
+pump-curve-padded-replay = []
 custom-panic = []
 staging = ["log-heap-usage"]
 log-metrics = []
