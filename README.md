@@ -287,6 +287,7 @@ DEX-Router-Solana-V1/
 ### Program ID
 
 - **Reserved mainnet Program ID (sBPFv0 deployment rejected, see [receipt](artifacts/mainnet-router-20261211/deployment-status.json))**: `5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA`
+- The [sBPFv3 build](artifacts/mainnet-router-sbpfv3-20261211/manifest.json) passed a local loader deployment for the reserved ID. The [fee and rent estimate](artifacts/mainnet-router-sbpfv3-20261211/deployment-budget.json) assumes an exact-size replacement buffer.
 - **Retired mainnet program**: `89P1rihVbww57idhSLHUhxXNkhzYcSghYrbjRoUuivPo` (closed 2026-11-06)
 - **Testnet**: Configure based on deployment environment
 

@@ -1,0 +1,16 @@
+{
+  "program": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "bytes": 804920,
+  "elf_sha256": "36abe079f7eae9dce4a2993d82838b09614a26aa9f076117f4fc2fff790aa4ba",
+  "sbpf_version": 3,
+  "feature": "B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g",
+  "activation_slot": 479952000,
+  "accepted": true,
+  "logs": [
+    "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]",
+    "Program 11111111111111111111111111111111 invoke [2]",
+    "Program 11111111111111111111111111111111 success",
+    "Deployed program 5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+    "Program BPFLoaderUpgradeab1e11111111111111111111111 success"
+  ]
+}
