@@ -1,0 +1,38 @@
+{
+  "status": "prepared_locally",
+  "cluster": "mainnet-beta",
+  "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+  "program_id": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "programdata": "2SCy2Ekej98HrdW1335V4HY2gkuXAJoLmaNBdxGzrdB8",
+  "fee_payer": "mikeSK7hxrzS1U7xyZ5D411AESvhh8zzEdDyhHL2AYg",
+  "intended_upgrade_authority": "mikeSK7hxrzS1U7xyZ5D411AESvhh8zzEdDyhHL2AYg",
+  "swap_authority": "7Nrh7GafXTt9FatS8Eo95cAa6MZph14NsAv84uS2Gj3p",
+  "authority_bump": 255,
+  "authority_wsol_ata": "4np56C7sYGrek8agUo2jvi4ZXP5AyFxzSdXwST4mzNNR",
+  "trader": "MikekzKTjw4ny4pMi6QTpF41DHHHAhNei3YNxPWi9mt",
+  "trader_profit_snapshot": "GZsF4bxG6YJ5pyoyXTvf2ESK5w2WWTu9UuAJdMhCit6h",
+  "trader_arb_output": "58YHSUSjGCNNBdcXnQkrceiMdrLqY4MjiyYWfPXFtPUt",
+  "router_source_commit": "e0102e8a8c5ad156a9389ca5df257bb692055f42",
+  "router_features": [
+    "pump-curve-padded-replay"
+  ],
+  "cargo_build_sbf": "3.1.9",
+  "platform_tools": "v1.52",
+  "artifact": "dex_solana.so",
+  "sha256": "1575db1162f97ff8658433d9b54b65dfaf0eb740778ef0bd1a5127913769c624",
+  "bytes": 1050728,
+  "intended_max_len": 1050728,
+  "finalized_rpc": {
+    "finalized_slot": 480201249,
+    "program": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+    "program_absent": true,
+    "deployer": "mikeSK7hxrzS1U7xyZ5D411AESvhh8zzEdDyhHL2AYg",
+    "deployer_lamports": 0,
+    "elf_bytes": 1050728,
+    "program_rent_lamports": 422300,
+    "programdata_rent_lamports": 2706070075,
+    "buffer_rent_lamports": 2706049475
+  },
+  "intended_fee_allowance_lamports": 20000000,
+  "recommended_deployer_balance_lamports": 2730000000
+}
