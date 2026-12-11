@@ -16,7 +16,7 @@ pub use processor::*;
 declare_id!("preZmu827KVPCoQ4LYwSoec13x6seQrKA3QpjgDtx1R");
 
 #[cfg(not(feature = "staging"))]
-declare_id!("89P1rihVbww57idhSLHUhxXNkhzYcSghYrbjRoUuivPo");
+declare_id!("5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA");
 
 #[program]
 pub mod dex_solana {

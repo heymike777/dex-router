@@ -116,7 +116,7 @@ pub mod authority_pda {
 #[cfg(not(feature = "staging"))]
 pub mod authority_pda {
     use anchor_lang::declare_id;
-    declare_id!("3Km2q4WgGzbbdCm97YSvysaggFxpxLMZMM7AKNSy4bnn");
+    declare_id!("7Nrh7GafXTt9FatS8Eo95cAa6MZph14NsAv84uS2Gj3p");
 }
 
 #[cfg(feature = "staging")]
@@ -140,7 +140,7 @@ pub mod wsol_sa {
 #[cfg(not(feature = "staging"))]
 pub mod wsol_sa {
     use anchor_lang::declare_id;
-    declare_id!("3fs1J9p9xT4iPkvyuj7WywXKRiSAQ3B41Q5kTvrJ6Hn3");
+    declare_id!("4np56C7sYGrek8agUo2jvi4ZXP5AyFxzSdXwST4mzNNR");
 }
 
 #[cfg(feature = "staging")]

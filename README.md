@@ -286,7 +286,8 @@ DEX-Router-Solana-V1/
 
 ### Program ID
 
-- **Mainnet**: `89P1rihVbww57idhSLHUhxXNkhzYcSghYrbjRoUuivPo`
+- **Mainnet deployment candidate (local)**: `5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA`
+- **Retired mainnet program**: `89P1rihVbww57idhSLHUhxXNkhzYcSghYrbjRoUuivPo` (closed 2026-11-06)
 - **Testnet**: Configure based on deployment environment
 
 ## 🧪 Testing

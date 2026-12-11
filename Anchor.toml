@@ -7,10 +7,10 @@ seeds = false
 skip-lint = false
 
 [programs.localnet]
-dex_solana = "89P1rihVbww57idhSLHUhxXNkhzYcSghYrbjRoUuivPo"
+dex_solana = "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA"
 
 [programs.mainnet]
-dex_solana = "89P1rihVbww57idhSLHUhxXNkhzYcSghYrbjRoUuivPo"
+dex_solana = "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA"
 
 [registry]
 url = "https://api.apr.dev"
