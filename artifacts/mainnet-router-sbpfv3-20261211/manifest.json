@@ -3,7 +3,7 @@
   "elf_sha256": "36abe079f7eae9dce4a2993d82838b09614a26aa9f076117f4fc2fff790aa4ba",
   "elf_bytes": 804920,
   "arch": "sBPFv3",
-  "deployment_status": "local VM verified",
+  "deployment_status": "mainnet finalized",
   "router_source_commit": "561f9db76bf02e013a34466b9b48fbd51f38fd46",
   "cargo_build_sbf": "4.3.0",
   "platform_tools": "v1.57",
@@ -11,5 +11,6 @@
   "loader_verification": "loader-vm.json",
   "mainnet_quote": "deployment-budget.json",
   "budget_assumptions": "Refund existing buffer to deployer, allocate exact-size buffer, write 805 chunks, deploy once. No priority fee.",
-  "profit_guard_fixture": "rust-bot/fixtures/pump-native-pair-mainnet-479920639/router-mainnet-sbpfv3-20261211-vm.json"
+  "profit_guard_fixture": "rust-bot/fixtures/pump-native-pair-mainnet-479920639/router-mainnet-sbpfv3-20261211-vm.json",
+  "deployment_receipt": "deployment-status.json"
 }
