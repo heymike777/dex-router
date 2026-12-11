@@ -28,8 +28,8 @@ log-heap-usage = ["log-metrics"]
 log-cu-usage = ["log-metrics"]
 
 [dependencies]
-anchor-lang = { version = "0.31.1", features = ["init-if-needed", "event-cpi"]}
-anchor-spl = "0.31.1"
+anchor-lang = { version = "0.31.3", features = ["init-if-needed", "event-cpi"]}
+anchor-spl = "0.31.3"
 arrayref = "0.3.7"
 num_enum = "0.7.2"
 bytemuck = "^1"
