@@ -1,0 +1,23 @@
+{
+  "status": "deploy_preflight_rejected",
+  "program": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "program_absent": true,
+  "programdata_absent": true,
+  "slot": 480218037,
+  "buffer": "28CYUjjDgYs5n1bVbkHBLhCmuifXjoALaG5oEzrxF3QP",
+  "buffer_sha256": "1575db1162f97ff8658433d9b54b65dfaf0eb740778ef0bd1a5127913769c624",
+  "buffer_lamports": 2706049475,
+  "deployer_lamports": 288686525,
+  "deployer_balance_change_excluding_rent_lamports": 5265000,
+  "feature_disable_v0_v1_v2_slot": 479952000,
+  "preflight_log": "Detected sbpf_version required by the executable which are not enabled",
+  "finalized_transactions": 1052,
+  "failed_transactions": 0,
+  "fees_lamports": 5265000,
+  "programdata_rent_lamports": 0,
+  "buffer_creation_signature": "61MQMoco4LHStBri7oZe3fRZHrsWg5X9f7FCSTVRdU8iKTK8bpxsEJheJC94dXWEj98pyAgKbLfDLt5oPrStzdJg",
+  "fee_limit_lamports": 20000000,
+  "unused_fee_allowance_lamports": 14735000,
+  "elf_sbpf_version": 0,
+  "local_loader_vm_reproduced_mainnet_refusal": true
+}

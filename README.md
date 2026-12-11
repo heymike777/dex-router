@@ -286,7 +286,7 @@ DEX-Router-Solana-V1/
 
 ### Program ID
 
-- **Mainnet deployment candidate (local)**: `5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA`
+- **Reserved mainnet Program ID (sBPFv0 deployment rejected, see [receipt](artifacts/mainnet-router-20261211/deployment-status.json))**: `5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA`
 - **Retired mainnet program**: `89P1rihVbww57idhSLHUhxXNkhzYcSghYrbjRoUuivPo` (closed 2026-11-06)
 - **Testnet**: Configure based on deployment environment
 

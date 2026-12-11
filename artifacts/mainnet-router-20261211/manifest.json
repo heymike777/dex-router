@@ -1,5 +1,5 @@
 {
-  "status": "prepared_locally",
+  "status": "mainnet_deploy_rejected_sbpf_v0",
   "cluster": "mainnet-beta",
   "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
   "program_id": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
@@ -34,5 +34,6 @@
     "buffer_rent_lamports": 2706049475
   },
   "intended_fee_allowance_lamports": 20000000,
-  "recommended_deployer_balance_lamports": 2730000000
+  "recommended_deployer_balance_lamports": 2730000000,
+  "deployment_receipt": "deployment-status.json"
 }
