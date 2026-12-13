@@ -1,0 +1,16 @@
+{
+  "program_id": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "elf_sha256": "82afb4a403e336f55d8f674405c656a1a0cc0e3ca14564d551ff15436642a368",
+  "elf_bytes": 782928,
+  "arch": "sBPFv3",
+  "deployment_status": "mainnet finalized",
+  "router_source_commit": "b7fdc30725878955bb63e8197a1942753ca65f8d",
+  "build_command": "cargo-build-sbf --tools-version v1.57 --arch v3 --manifest-path programs/dex-solana/Cargo.toml --features pump-curve-padded-replay -- --locked --offline",
+  "loader_verification": "loader-vm.json",
+  "upgrade_verification": "upgrade-vm.json",
+  "deployment_receipt": "deployment-status.json",
+  "idl": "dex_solana.json",
+  "idl_note": "Anchor CLI 0.31.1 with anchor-lang 0.31.3 emitted the ZeroFi adapter ID. The local release IDL top-level address was normalized to lib.rs and Anchor.toml. No on-chain IDL publication.",
+  "vm_note": "Local LiteSVM retained 21992 trailing zero bytes. Mainnet shrank ProgramData to 782973 bytes including header and refunded 56629400 lamports. On-chain ELF equals the released bytes with no padding.",
+  "replay": "rust-bot/baseline/current-seven-dex-no-claim-2026-12-13.json"
+}
