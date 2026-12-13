@@ -155,15 +155,10 @@ pub mod sol_rfq_program {
     declare_id!("RFQ1uATMXfRXemLnbYCF8JZhVfELp2K53jSEAGbsAKX");
 }
 
-pub mod claim_authority {
-    use anchor_lang::declare_id;
-    declare_id!("CjoV5B96reuCfPh2rRK11G1QptG97jZdyZArTn3EN1Mj");
-}
-
 /// Signer allowed to close an empty router-authority token account created
 /// for an arbitrage hop and receive its rent (`close_arbitrage_intermediate`).
 /// Restricting the closer keeps third parties from sweeping rent the trading
-/// payer funded. This is the current trader, separate from claim/upgrade authority;
+/// payer funded. This is the current trader, separate from the upgrade authority;
 /// the retired 8NZMi... trading key must not retain cleanup privileges.
 pub mod close_authority {
     use anchor_lang::declare_id;

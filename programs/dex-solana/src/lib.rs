@@ -210,9 +210,4 @@ pub mod dex_solana {
     ) -> Result<()> {
         instructions::create_token_account_with_seed_handler(ctx, bump, seed)
     }
-
-    // ******************** Claim ******************** //
-    pub fn claim<'a>(ctx: Context<'_, '_, 'a, 'a, ClaimAccounts<'a>>) -> Result<()> {
-        instructions::claim_handler(ctx)
-    }
 }

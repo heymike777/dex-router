@@ -1,0 +1,11 @@
+{
+  "program": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "previous_sha256": "36abe079f7eae9dce4a2993d82838b09614a26aa9f076117f4fc2fff790aa4ba",
+  "sha256": "82afb4a403e336f55d8f674405c656a1a0cc0e3ca14564d551ff15436642a368",
+  "claim_before": 3005,
+  "claim_after": 101,
+  "padding": 21992,
+  "buffer_refunded": true,
+  "authority_unchanged": true,
+  "network_sends": 0
+}

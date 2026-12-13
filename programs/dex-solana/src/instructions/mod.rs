@@ -1,7 +1,6 @@
 pub mod arbitrage_refund;
 pub use arbitrage_refund::*;
 pub mod arbitrage;
-pub mod claim;
 pub mod common_swap;
 pub mod create_token_account;
 pub mod create_token_account_with_seed;
@@ -13,7 +12,6 @@ pub mod swap_v3_with_cpi_event;
 pub mod wrap_unwrap_v3;
 
 pub use arbitrage::*;
-pub use claim::*;
 pub use common_swap::*;
 pub use create_token_account::*;
 pub use create_token_account_with_seed::*;
