@@ -15,6 +15,35 @@ use anchor_spl::token_2022::spl_token_2022::extension::{
 use anchor_spl::token_interface::{Mint, TokenAccount, TokenInterface};
 
 const PUMP: Pubkey = pubkey!("pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA");
+// PumpSwap and both possible users are fixed for this build. Check the
+// canonical addresses directly on both prepare and close, including user binding.
+const PUMP_EVENT: Pubkey = pubkey!("GS4CU59F31iL7aR2Q8zVS8DRrcRnXX1yjQ66TqNVQnaR");
+const PAYER_VOLUME: Pubkey = pubkey!("H5xpWRn9VsEWApZ3qtiw9ifjWVcAQnhQJc9EgF7vyZCN");
+#[cfg(not(feature = "staging"))]
+const AUTHORITY_VOLUME: Pubkey = pubkey!("695Fv9ZB3iK62h8ZmYr5UtnNK6hEr9RYdWCaiJsXN2i8");
+#[cfg(feature = "staging")]
+const AUTHORITY_VOLUME: Pubkey = pubkey!("3x8En1ECc8PMioAjc3t5857uB8toAwLsEKZ6HkC8QNot");
+
+fn matches_pump_volume(user: &Pubkey, volume: &Pubkey) -> bool {
+    (*user == close_authority::id() && *volume == PAYER_VOLUME)
+        || (*user == authority_pda::id() && *volume == AUTHORITY_VOLUME)
+}
+
+#[test]
+fn pump_volume_addresses_are_canonical_and_not_interchangeable() {
+    assert_eq!(PUMP_EVENT, Pubkey::find_program_address(&[b"__event_authority"], &PUMP).0);
+    for (user, expected, other) in [
+        (close_authority::id(), PAYER_VOLUME, AUTHORITY_VOLUME),
+        (authority_pda::id(), AUTHORITY_VOLUME, PAYER_VOLUME),
+    ] {
+        let derived = Pubkey::find_program_address(&[b"user_volume_accumulator", user.as_ref()], &PUMP).0;
+        assert_eq!(expected, derived);
+        assert!(matches_pump_volume(&user, &derived));
+        assert!(!matches_pump_volume(&user, &other));
+        assert!(!matches_pump_volume(&Pubkey::default(), &derived));
+        assert!(!matches_pump_volume(&user, &Pubkey::default()));
+    }
+}
 const ATA: Pubkey = pubkey!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 
 fn earlier_creation(
@@ -121,11 +150,11 @@ pub struct ArbitragePumpVolume<'info> {
     #[account(mut)]
     pub user: AccountInfo<'info>,
     /// CHECK: PDA, owner and lifecycle checked in handler.
-    #[account(mut, seeds = [b"user_volume_accumulator", user.key().as_ref()], bump, seeds::program = pump_program.key())]
+    #[account(mut, constraint = matches_pump_volume(user.key, volume.key) @ anchor_lang::error::ErrorCode::ConstraintSeeds)]
     pub volume: AccountInfo<'info>,
     pub system_program: Program<'info, System>,
     /// CHECK: canonical Pump event PDA.
-    #[account(seeds = [b"__event_authority"], bump, seeds::program = pump_program.key())]
+    #[account(address = PUMP_EVENT @ anchor_lang::error::ErrorCode::ConstraintSeeds)]
     pub event_authority: AccountInfo<'info>,
     /// CHECK: fixed executable CPI program.
     #[account(address = PUMP, executable)]

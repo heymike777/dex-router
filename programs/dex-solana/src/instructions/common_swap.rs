@@ -7,7 +7,7 @@ use anchor_lang::prelude::*;
 use anchor_spl::associated_token::AssociatedToken;
 use anchor_spl::token_interface::{Mint, TokenAccount, TokenInterface};
 
-#[derive(AnchorSerialize, AnchorDeserialize, Copy, Clone, PartialEq, Eq, Debug, strum::Display)]
+#[derive(AnchorSerialize, AnchorDeserialize, Copy, Clone, PartialEq, Eq, Debug, strum::Display, strum::IntoStaticStr)]
 pub enum Dex {
     SplTokenSwap,
     StableSwap,
@@ -583,7 +583,13 @@ fn execute_swap<'info>(
                 let event =
                     SwapEvent { dex: *dex, amount_in: fork_amount_in, amount_out: fork_amount_out };
                 emit!(event);
-                msg!("{:?}", event);
+                // Preserve both the Anchor event and the text parsed by the observer.
+                let name: &'static str = event.dex.into();
+                pinocchio_log::logger::Logger::<160>::default()
+                    .append("SwapEvent { dex: ").append(name)
+                    .append(", amount_in: ").append(event.amount_in)
+                    .append(", amount_out: ").append(event.amount_out)
+                    .append(" }").log();
                 hop_accounts.from_account.log();
                 hop_accounts.to_account.log();
 

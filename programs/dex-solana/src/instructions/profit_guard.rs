@@ -10,6 +10,14 @@ pub const LAMPORTS_PER_SOL: u64 = 1_000_000_000;
 // Minimum portfolio increase after transaction fees and Jito/Helius tips.
 pub const REQUIRED_PROFIT_USDC_MICRO: u64 = 10_000;
 
+// Only an optimization of the log text. The snapshot still records the signer.
+const TRADER_LABEL: &str = "MikekzKTjw4ny4pMi6QTpF41DHHHAhNei3YNxPWi9mt";
+
+#[test]
+fn snapshot_label_matches_key() {
+    assert_eq!(TRADER_LABEL, crate::close_authority::id().to_string());
+}
+
 #[account]
 pub struct ProfitSnapshot {
     pub owner: Pubkey,
@@ -88,9 +96,16 @@ pub fn create_profit_snapshot_handler<'a>(
     snapshot.sol_lamports = pre_transaction_sol_lamports;
     snapshot.usdc_amount = ctx.accounts.usdc_token_account.amount;
 
-    msg!(
+    let other;
+    let owner = if snapshot.owner == Pubkey::from_str_const(TRADER_LABEL) {
+        TRADER_LABEL
+    } else {
+        other = snapshot.owner.to_string();
+        other.as_str()
+    };
+    pinocchio_log::log!(256,
         "ProfitGuard snapshot owner={} sol_lamports={} usdc_amount={} transaction_fee_lamports={} snapshot_rent_lamports={}",
-        snapshot.owner,
+        owner,
         snapshot.sol_lamports,
         snapshot.usdc_amount,
         transaction_fee_lamports,
