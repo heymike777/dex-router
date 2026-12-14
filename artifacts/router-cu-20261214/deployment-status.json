@@ -1,0 +1,47 @@
+{
+  "program": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "programdata": "2SCy2Ekej98HrdW1335V4HY2gkuXAJoLmaNBdxGzrdB8",
+  "authority": "mikeSK7hxrzS1U7xyZ5D411AESvhh8zzEdDyhHL2AYg",
+  "buffer": "GbqWYNdnTfT8Wgg5BcGWFYvq6nhi1veAZrb1S1BoJ8aZ",
+  "buffer_closed": true,
+  "buffer_refund": 2033068076,
+  "upgrade_credit": 2042827476,
+  "previous_sha256": "82afb4a403e336f55d8f674405c656a1a0cc0e3ca14564d551ff15436642a368",
+  "elf_sha256": "28b71a3ad441ed01e3c7bbea372d884292ac923d05a7df1e85ee8400cc922691",
+  "elf_bytes": 789376,
+  "padding": 0,
+  "fees": 3970000,
+  "rent_increase": 16603600,
+  "other_credit": 2,
+  "finalized_transactions": 793,
+  "signature": "746fGjHyovfp6cgx9Moba3hpFWcY4JzjFCju6MoDKK7SVgQJTuZPJ6ZY2GT96HuGnpb9UQXidz4PiPVDz9L18aW",
+  "extend_signature": "2xa4r3nQJoTq2UcRRtMZWB3FJKGwzEKgVZbZGpsCsGWpAL12rKtinsUQNKSvesKz2uH3yzuH71CjHHKDxuyFy1JG",
+  "slot": 481449169,
+  "balance": 2979426402,
+  "deployment_slot": 481449166,
+  "pd_rent": 2033088675,
+  "length": 789376,
+  "hash": "28b71a3ad441ed01e3c7bbea372d884292ac923d05a7df1e85ee8400cc922691",
+  "active": true,
+  "independent": {
+    "slot": 481449264,
+    "balance": 2979426402,
+    "elf_sha256": "28b71a3ad441ed01e3c7bbea372d884292ac923d05a7df1e85ee8400cc922691",
+    "closed": true,
+    "verified": true
+  },
+  "credits": [
+    [
+      "mikeSK7hxrzS1U7xyZ5D411AESvhh8zzEdDyhHL2AYg",
+      1,
+      "2rKhdBvHiLTdHp2M2KNJ6etpdGUHv4fZX2m6dDMJwhmCjMy3vSo7ncCLGvXpyJZypBdZvoUTejVGW4ZmSuZL7MCM"
+    ],
+    [
+      "GbqWYNdnTfT8Wgg5BcGWFYvq6nhi1veAZrb1S1BoJ8aZ",
+      1,
+      "2rKhdBvHiLTdHp2M2KNJ6etpdGUHv4fZX2m6dDMJwhmCjMy3vSo7ncCLGvXpyJZypBdZvoUTejVGW4ZmSuZL7MCM"
+    ]
+  ],
+  "cluster": "mainnet-beta",
+  "commitment": "finalized"
+}

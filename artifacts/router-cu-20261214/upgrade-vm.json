@@ -1,0 +1,10 @@
+{
+  "candidate": "28b71a3ad441ed01e3c7bbea372d884292ac923d05a7df1e85ee8400cc922691",
+  "extend_bytes": 10240,
+  "padding": 3792,
+  "extend_cu": 2520,
+  "upgrade_cu": 2370,
+  "claim_absent": true,
+  "authority_preserved": true,
+  "network_sends": 0
+}

@@ -1,0 +1,686 @@
+{
+  "deployed": "82afb4a403e336f55d8f674405c656a1a0cc0e3ca14564d551ff15436642a368",
+  "candidate": "28b71a3ad441ed01e3c7bbea372d884292ac923d05a7df1e85ee8400cc922691",
+  "limits": [
+    1400000,
+    700000,
+    500000,
+    400000
+  ],
+  "economic_runs": 504,
+  "invalid_pda_runs": 8,
+  "rows": [
+    {
+      "index": 1,
+      "path": [
+        "MeteoraDlmmSwap2",
+        "PumpfunammBuyV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 347190,
+      "after": 322365,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 10820,
+          "ArbitrageCompact": 51393,
+          "CloseArbitrageIntermediate": 8070,
+          "CloseArbitragePumpVolume": 17189,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 177301
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4729,
+          "ArbitrageCompact": 47540,
+          "CloseArbitrageIntermediate": 8070,
+          "CloseArbitragePumpVolume": 11098,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 177301
+      }
+    },
+    {
+      "index": 2,
+      "path": [
+        "MeteoraDlmmSwap2",
+        "PumpfunammBuyV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 352492,
+      "after": 327661,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 10820,
+          "ArbitrageCompact": 51411,
+          "CloseArbitrageIntermediate": 8070,
+          "CloseArbitragePumpVolume": 17189,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 182585
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4729,
+          "ArbitrageCompact": 47552,
+          "CloseArbitrageIntermediate": 8070,
+          "CloseArbitragePumpVolume": 11098,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 182585
+      }
+    },
+    {
+      "index": 3,
+      "path": [
+        "RaydiumClmmSwapV2",
+        "RaydiumClmmSwapV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 280960,
+      "after": 268303,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 53378,
+          "CloseArbitrageIntermediate": 8054,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 155990
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 49511,
+          "CloseArbitrageIntermediate": 8054,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 155990
+      }
+    },
+    {
+      "index": 4,
+      "path": [
+        "PumpfunammSellV2",
+        "MeteoraDAMMV2Swap2"
+      ],
+      "before": 261214,
+      "after": 222662,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 18152,
+          "ArbitrageCompact": 34499,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 21941,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 127942
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4558,
+          "ArbitrageCompact": 31925,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 8347,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 127942
+      }
+    },
+    {
+      "index": 5,
+      "path": [
+        "PumpfunammBuyV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 312328,
+      "after": 273757,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 18152,
+          "ArbitrageCompact": 36664,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 21941,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 176889
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4558,
+          "ArbitrageCompact": 34071,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 8347,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 176889
+      }
+    },
+    {
+      "index": 6,
+      "path": [
+        "MeteoraDlmmSwap2",
+        "MeteoraDAMMV2Swap2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 244255,
+      "after": 231616,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 50989,
+          "CloseArbitrageIntermediate": 8054,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 118674
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 47140,
+          "CloseArbitrageIntermediate": 8054,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 118674
+      }
+    },
+    {
+      "index": 7,
+      "path": [
+        "PumpfunammBuyV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 303186,
+      "after": 264635,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 18152,
+          "ArbitrageCompact": 35850,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 21941,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 168561
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4558,
+          "ArbitrageCompact": 33277,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 8347,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 168561
+      }
+    },
+    {
+      "index": 8,
+      "path": [
+        "RaydiumClmmSwapV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 235473,
+      "after": 224093,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 38392,
+          "CloseArbitrageIntermediate": 4027,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 143030
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 35802,
+          "CloseArbitrageIntermediate": 4027,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 143030
+      }
+    },
+    {
+      "index": 9,
+      "path": [
+        "MeteoraDlmmSwap2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 176320,
+      "after": 164943,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 37684,
+          "CloseArbitrageIntermediate": 4027,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 84585
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 35097,
+          "CloseArbitrageIntermediate": 4027,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 84585
+      }
+    },
+    {
+      "index": 10,
+      "path": [
+        "PumpfunammSellV2",
+        "MeteoraDAMMV2Swap2"
+      ],
+      "before": 259424,
+      "after": 220863,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 18152,
+          "ArbitrageCompact": 34512,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 21941,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 127639
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4558,
+          "ArbitrageCompact": 31929,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 8347,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 127639
+      }
+    },
+    {
+      "index": 11,
+      "path": [
+        "PumpfunammBuyV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 290830,
+      "after": 252273,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 18152,
+          "ArbitrageCompact": 36335,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 21941,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 155720
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4558,
+          "ArbitrageCompact": 33756,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 8347,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 155720
+      }
+    },
+    {
+      "index": 12,
+      "path": [
+        "RaydiumClmmSwapV2",
+        "MeteoraDAMMV2Swap2"
+      ],
+      "before": 156035,
+      "after": 144666,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 36293,
+          "CloseArbitrageIntermediate": 4027,
+          "ProfitCheck": 7528
+        },
+        "logged_cpis": 65680
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 33714,
+          "CloseArbitrageIntermediate": 4027,
+          "ProfitCheck": 7528
+        },
+        "logged_cpis": 65680
+      }
+    },
+    {
+      "index": 13,
+      "path": [
+        "MeteoraDlmmSwap2",
+        "PumpfunammSellV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 354386,
+      "after": 329559,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 10820,
+          "ArbitrageCompact": 51162,
+          "CloseArbitrageIntermediate": 8070,
+          "CloseArbitragePumpVolume": 17189,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 184728
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4729,
+          "ArbitrageCompact": 47307,
+          "CloseArbitrageIntermediate": 8070,
+          "CloseArbitragePumpVolume": 11098,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 184728
+      }
+    },
+    {
+      "index": 14,
+      "path": [
+        "PumpfunammBuyV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 307649,
+      "after": 269084,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 18152,
+          "ArbitrageCompact": 36326,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 21941,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 172548
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4558,
+          "ArbitrageCompact": 33739,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 8347,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 172548
+      }
+    },
+    {
+      "index": 15,
+      "path": [
+        "MeteoraDlmmSwap2",
+        "RaydiumClmmSwapV2"
+      ],
+      "before": 171272,
+      "after": 159900,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 38104,
+          "CloseArbitrageIntermediate": 4027,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 80619
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 35522,
+          "CloseArbitrageIntermediate": 4027,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 80619
+      }
+    },
+    {
+      "index": 16,
+      "path": [
+        "PumpfunammBuyV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 293909,
+      "after": 255346,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 18152,
+          "ArbitrageCompact": 36411,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 21941,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 158723
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4558,
+          "ArbitrageCompact": 33826,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 8347,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 158723
+      }
+    },
+    {
+      "index": 17,
+      "path": [
+        "MeteoraDlmmSwap2",
+        "PumpfunammSellV2"
+      ],
+      "before": 254018,
+      "after": 230463,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 10820,
+          "ArbitrageCompact": 36491,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 16296,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 131731
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4729,
+          "ArbitrageCompact": 33908,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 10205,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 131731
+      }
+    },
+    {
+      "index": 18,
+      "path": [
+        "RaydiumClmmSwapV2",
+        "PumpfunammSellV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 335168,
+      "after": 310352,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 10820,
+          "ArbitrageCompact": 51108,
+          "CloseArbitrageIntermediate": 8062,
+          "CloseArbitragePumpVolume": 17189,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 181328
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4729,
+          "ArbitrageCompact": 47264,
+          "CloseArbitrageIntermediate": 8062,
+          "CloseArbitragePumpVolume": 11098,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 181328
+      }
+    },
+    {
+      "index": 19,
+      "path": [
+        "MeteoraDlmmSwap2",
+        "MeteoraDlmmSwap2",
+        "RaydiumClmmSwapV2"
+      ],
+      "before": 247491,
+      "after": 234847,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 53615,
+          "CloseArbitrageIntermediate": 8054,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 120784
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "ArbitrageCompact": 49761,
+          "CloseArbitrageIntermediate": 8054,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 120784
+      }
+    },
+    {
+      "index": 20,
+      "path": [
+        "PumpfunammSellV2",
+        "MeteoraDAMMV2Swap2"
+      ],
+      "before": 262447,
+      "after": 223915,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 18152,
+          "ArbitrageCompact": 34379,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 21941,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 129295
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4558,
+          "ArbitrageCompact": 31825,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 8347,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 129295
+      }
+    },
+    {
+      "index": 21,
+      "path": [
+        "PumpfunammBuyV2",
+        "MeteoraDlmmSwap2"
+      ],
+      "before": 293519,
+      "after": 254956,
+      "original": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 17854,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 18152,
+          "ArbitrageCompact": 36411,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 21941,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 158333
+      },
+      "candidate": {
+        "router_less_logged_cpis": {
+          "CreateProfitSnapshot": 9064,
+          "PrepareArbitrageOutput": 9018,
+          "PrepareArbitragePumpVolume": 4558,
+          "ArbitrageCompact": 33826,
+          "CloseArbitrageIntermediate": 4035,
+          "CloseArbitragePumpVolume": 8347,
+          "ProfitCheck": 7515
+        },
+        "logged_cpis": 158333
+      }
+    }
+  ]
+}

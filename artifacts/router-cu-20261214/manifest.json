@@ -1,0 +1,11 @@
+{
+  "program_id": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "elf_sha256": "28b71a3ad441ed01e3c7bbea372d884292ac923d05a7df1e85ee8400cc922691",
+  "elf_bytes": 789376,
+  "arch": "sBPFv3",
+  "deployment_status": "mainnet finalized",
+  "router_source_commit": "6fe999d302af9981d559992f1eaf9c7fab058e51",
+  "build_command": "cargo-build-sbf --tools-version v1.57 --arch v3 --manifest-path programs/dex-solana/Cargo.toml --features pump-curve-padded-replay -- --locked --offline",
+  "idl_note": "Anchor CLI 0.31.1 generated ZERor4xhbUycZ6gb9ntrhqscUcZmAbQDjEAtCf4hbZY as the root address. Normalized to the program ID verified in source and on mainnet. Local IDL only.",
+  "vm_note": "Local upgrade simulation retained 3792 zero bytes. Mainnet trimmed the padding. Verified the full unpadded executable on two RPCs."
+}
