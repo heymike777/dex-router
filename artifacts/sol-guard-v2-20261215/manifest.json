@@ -1,0 +1,12 @@
+{
+  "program_id": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "elf_sha256": "bfb754964588d4021c02c51945b3a5237ace22ec0cf7f5a36f44cd68b55aa7f1",
+  "elf_bytes": 823376,
+  "arch": "sBPFv3",
+  "deployment_status": "local VM only, not deployed",
+  "prior_elf_sha256": "28b71a3ad441ed01e3c7bbea372d884292ac923d05a7df1e85ee8400cc922691",
+  "build_command": "cargo-build-sbf --tools-version v1.57 --arch v3 --manifest-path programs/dex-solana/Cargo.toml --features pump-curve-padded-replay -- --locked --offline",
+  "idl_note": "Anchor CLI 0.31.1 emitted a placeholder root address. Only that address was normalized to declare_id and checked against the loader VM. All 19 previous entries are unchanged. Checked both new discriminators and account order.",
+  "vm_note": "The loader deployment log is simulated. The separate local upgrade used four 10240-byte extensions on an exact-length prior ProgramData. Recheck actual capacity, rent and authority before any upgrade.",
+  "builder_note": "Only use prepare_sol_v2 first and profit_check_sol_v2 last in one transaction. Supply total network fee including priority, excluding the in-transaction tip. See rust-bot/docs/sol-guard-v2-2026-12-15.md."
+}

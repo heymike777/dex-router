@@ -67,9 +67,20 @@ pub fn arbitrage_compact_handler<'a>(
     require_keys_eq!(ctx.accounts.destination_token_account.key(), output, ErrorCode::InvalidTokenAccount);
     require_keys_eq!(ctx.accounts.destination_token_account.owner, ctx.accounts.payer.key(), ErrorCode::InvalidTokenAccount);
     let expanded = args.expand()?;
-    // Same execution and min-return validation as the legacy ABI. The client's
-    // final profit_check still covers network fees, rent, tip and WSOL close.
-    crate::instructions::swap_handler(ctx, expanded, 0)
+    // Cover both synchronized WSOL and any pre-existing unsynced lamports
+    // (including the source account's rent). The builder funds exactly amount_in.
+    let remaining = ctx.accounts.source_token_account.amount
+        .checked_sub(expanded.amount_in).ok_or(ErrorCode::CalculationError)?;
+    let source = ctx.accounts.source_token_account.to_account_info();
+    let remaining_lamports = source.lamports()
+        .checked_sub(expanded.amount_in).ok_or(ErrorCode::CalculationError)?;
+    crate::instructions::swap_handler(ctx, expanded, 0)?;
+    require!(source.lamports() >= remaining_lamports, ErrorCode::InvalidTokenAccount);
+    if remaining != 0 {
+        let account = TokenAccount::try_deserialize(&mut &source.try_borrow_data()?[..])?;
+        require!(account.amount >= remaining, ErrorCode::InvalidTokenAccount);
+    }
+    Ok(())
 }
 
 /// Every hop after the first is authorised by the router authority PDA, so an

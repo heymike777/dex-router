@@ -22,6 +22,18 @@ declare_id!("5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA");
 pub mod dex_solana {
     use super::*;
 
+    pub fn prepare_sol_v2(
+        ctx: Context<PrepareSolV2>,
+        transaction_fee_lamports: u64,
+        min_gain_lamports: u64,
+    ) -> Result<()> {
+        instructions::prepare_sol_v2_handler(ctx, transaction_fee_lamports, min_gain_lamports)
+    }
+
+    pub fn profit_check_sol_v2(ctx: Context<ProfitCheckSolV2>) -> Result<()> {
+        instructions::profit_check_sol_v2_handler(ctx)
+    }
+
     pub fn prepare_arbitrage_output(ctx: Context<PrepareArbitrageOutput>) -> Result<()> {
         instructions::prepare_arbitrage_output_handler(ctx)
     }

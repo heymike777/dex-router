@@ -5,6 +5,8 @@ pub mod common_swap;
 pub mod create_token_account;
 pub mod create_token_account_with_seed;
 pub mod profit_guard;
+pub mod profit_guard_v2;
+pub use profit_guard_v2::*;
 pub mod proxy_swap;
 pub mod swap;
 pub mod swap_v3;
