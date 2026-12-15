@@ -1,0 +1,76 @@
+{
+  "program": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "programdata": "2SCy2Ekej98HrdW1335V4HY2gkuXAJoLmaNBdxGzrdB8",
+  "authority": "mikeSK7hxrzS1U7xyZ5D411AESvhh8zzEdDyhHL2AYg",
+  "buffer": "3QsBvyDMWQG8Gp2evpWjTZDYBTsuXnFM4wryn53ucAcB",
+  "buffer_closed": true,
+  "buffer_refund": 2120618076,
+  "upgrade_credit": 2138535076,
+  "previous_sha256": "28b71a3ad441ed01e3c7bbea372d884292ac923d05a7df1e85ee8400cc922691",
+  "elf_sha256": "bfb754964588d4021c02c51945b3a5237ace22ec0cf7f5a36f44cd68b55aa7f1",
+  "elf_bytes": 823376,
+  "padding": 0,
+  "fees": 4155000,
+  "rent_increase": 87550000,
+  "other_credit": 2,
+  "finalized_transactions": 830,
+  "signature": "49edx7EfBhRPVtp7LxfYSpqk6qLQRxKyTMQu71aR64yo6zK7x8ta197U8wCWWSDSicHyM7kJyqBF3GechkkHWUzg",
+  "extend_signatures": [
+    "3mD1S2yNKoHY5oMf8jD43M1ra5XhC9cdG4JvPku1xq1je5TYhcZALAbcfmmgToTXcqvXXDMt7wGEYq41wqwJUJ3Z",
+    "635MQo7Q6ZRxqrkx19PgmcSiJsdJKNorwvxSgQMDek5khCvzCoJWTYVssXC9MrwexsHFcZtyifMMBEqnb8kMkHKX",
+    "3tYFkwsKC5jc6ito61PjcQkgdFPe7x8NYZ6z6UapfaXctBEn1dsTxUnR5qPNq8A7zhqVf4zkZSt2VXyGuZpTvMgK",
+    "5e7JttsBgvnzBFG1c93KES8JLmipJsFFT5SZaWo2ASqvzMUmA9iHf7SjYeWqWUg6BDGA2ASJLqGzjtkdFoVnAeWJ"
+  ],
+  "slot": 481930201,
+  "balance": 2408295002,
+  "deployment_slot": 481930199,
+  "pd_rent": 2120638675,
+  "length": 823376,
+  "hash": "bfb754964588d4021c02c51945b3a5237ace22ec0cf7f5a36f44cd68b55aa7f1",
+  "active": true,
+  "cluster": "mainnet-beta",
+  "commitment": "finalized",
+  "independent": {
+    "slot": 481930246,
+    "balance": 2408295002,
+    "elf_sha256": "bfb754964588d4021c02c51945b3a5237ace22ec0cf7f5a36f44cd68b55aa7f1",
+    "closed": true,
+    "verified": true
+  },
+  "credits": [
+    [
+      "mikeSK7hxrzS1U7xyZ5D411AESvhh8zzEdDyhHL2AYg",
+      1,
+      "2yx3qES7ZgwZdMeieALs8avgvWMN94YJtiLrAwrSXc2QmFJBaSc119G24DmLmXwUPuSry9WomCohKKp7XgZpw1z4"
+    ],
+    [
+      "3QsBvyDMWQG8Gp2evpWjTZDYBTsuXnFM4wryn53ucAcB",
+      1,
+      "2yx3qES7ZgwZdMeieALs8avgvWMN94YJtiLrAwrSXc2QmFJBaSc119G24DmLmXwUPuSry9WomCohKKp7XgZpw1z4"
+    ]
+  ],
+  "unsigned_smoke": {
+    "unsigned": true,
+    "swaps": 0,
+    "broadcasts": 0,
+    "zero_profit": {
+      "slot": 481930316,
+      "units": 25732,
+      "instruction": 2,
+      "code": 6083
+    },
+    "zero_fee": {
+      "slot": 481930316,
+      "units": 19762,
+      "instruction": 0,
+      "code": 6083
+    },
+    "retired": {
+      "slot": 481930316,
+      "units": 1442,
+      "instruction": 0,
+      "code": 101
+    }
+  },
+  "initial_balance": 2500000000
+}
