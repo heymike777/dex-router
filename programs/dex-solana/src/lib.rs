@@ -80,6 +80,9 @@ pub mod dex_solana {
     pub fn close_arbitrage_pump_volume(ctx: Context<ArbitragePumpVolume>) -> Result<()> {
         instructions::close_arbitrage_pump_volume_handler(ctx)
     }
+    pub fn retire_arbitrage_pump_volume(ctx: Context<ArbitragePumpVolume>) -> Result<()> {
+        instructions::retire_arbitrage_pump_volume_handler(ctx)
+    }
 
     // ******************** Proxy Swap ******************** //
     #[cfg_attr(feature = "log-metrics", dex_macros::log_metrics)]

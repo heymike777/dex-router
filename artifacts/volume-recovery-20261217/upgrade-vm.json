@@ -1,0 +1,13 @@
+{
+  "candidate": "9c134b642c24f48e7a9f93f508beb09c50a5faf0cff93e4a86fb7ccd968bed13",
+  "previous": "bfb754964588d4021c02c51945b3a5237ace22ec0cf7f5a36f44cd68b55aa7f1",
+  "padding": 6592,
+  "vm_payload_sha256": "a4842a2fecd5b014575c32a95ef48bea54e34c1bf3cac4bdc511b7d9e127268a",
+  "extend_bytes": 10240,
+  "extend_cu": 2520,
+  "upgrade_cu": 2370,
+  "claim_absent": true,
+  "authority_preserved": true,
+  "buffer_refunded": true,
+  "network_sends": 0
+}

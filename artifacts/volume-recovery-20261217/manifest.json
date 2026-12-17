@@ -1,0 +1,13 @@
+{
+  "program_id": "5hBgRSt1DVGVxV8m5N6yDFzLimews4KsAyQUxn7BPWqA",
+  "elf_sha256": "9c134b642c24f48e7a9f93f508beb09c50a5faf0cff93e4a86fb7ccd968bed13",
+  "elf_bytes": 827024,
+  "arch": "sBPFv3",
+  "deployment_status": "offline candidate only",
+  "build_command": "cargo-build-sbf --tools-version v1.57 --arch v3 --manifest-path programs/dex-solana/Cargo.toml --sbf-out-dir \"$PWD/target/volume-replay-20261217\" --features pump-curve-padded-replay -- --locked --offline",
+  "prior_elf_sha256": "bfb754964588d4021c02c51945b3a5237ace22ec0cf7f5a36f44cd68b55aa7f1",
+  "maintenance_instruction": "retire_arbitrage_pump_volume",
+  "discriminator_hex": "4e5d63c257aa7aff",
+  "accounts": "Same order as close_arbitrage_pump_volume. Only authority PDA as user and fixed signed trader as payer. Sole top-level instruction. No trailing accounts.",
+  "note": "The VM extension left padding. Revalidate actual ProgramData, CU and account state before enabling any new transaction. No production pin changed."
+}

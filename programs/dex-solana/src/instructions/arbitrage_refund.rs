@@ -1,5 +1,5 @@
-//! Refund only accounts created earlier in this transaction. Old wallet rent
-//! must never subsidise a losing arbitrage cycle.
+//! In a trade, refund only accounts created earlier in the transaction.
+//! Persistent Pump volume retirement is a standalone maintenance operation.
 use crate::{authority_pda, close_authority, error::ErrorCode, SA_AUTHORITY_SEED};
 use anchor_lang::{
     prelude::*,
@@ -228,6 +228,40 @@ pub fn close_arbitrage_pump_volume_handler(ctx: Context<ArbitragePumpVolume>) ->
             a.instructions.key(),
         ],
     )?;
+    refund_pump_volume(a)
+}
+
+/// Never combine a historical rent credit with an arbitrage or a guard.
+/// The Accounts constraints pin the trader signer, Pump CPI and sysvar.
+pub fn retire_arbitrage_pump_volume_handler(ctx: Context<ArbitragePumpVolume>) -> Result<()> {
+    let a = ctx.accounts;
+    allowed_user(a)?;
+    require_keys_eq!(a.user.key(), authority_pda::id(), ErrorCode::InvalidSigner);
+    require_keys_eq!(a.volume.key(), AUTHORITY_VOLUME, ErrorCode::InvalidTokenAccount);
+    require!(
+        get_stack_height() == TRANSACTION_LEVEL_STACK_HEIGHT
+            && ctx.remaining_accounts.is_empty()
+            && load_current_index_checked(&a.instructions)? == 0,
+        ErrorCode::InvalidTokenAccount
+    );
+    // The checked instructions sysvar starts with the little-endian u16
+    // count. A missing or malformed header must never prove exclusivity.
+    require!(
+        a.instructions.try_borrow_data()?.starts_with(&1u16.to_le_bytes()),
+        ErrorCode::InvalidTokenAccount
+    );
+    let authority_before = a.user.lamports();
+    let expected = a.payer.lamports().checked_add(a.volume.lamports())
+        .ok_or(ErrorCode::InvalidTokenAccount)?;
+    refund_pump_volume(a)?;
+    require!(
+        a.user.lamports() == authority_before && a.payer.lamports() == expected,
+        ErrorCode::InvalidTokenAccount
+    );
+    Ok(())
+}
+
+fn refund_pump_volume(a: &ArbitragePumpVolume<'_>) -> Result<()> {
     require_keys_eq!(*a.volume.owner, PUMP, ErrorCode::InvalidTokenAccount);
     {
         let data = a.volume.try_borrow_data()?;
